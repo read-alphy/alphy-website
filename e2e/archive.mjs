@@ -1,0 +1,166 @@
+// Fictional records for SSR, search, private pages and the reader.
+const sources = [
+  ['yt', 'abcdefghijk', 'How memory shapes the stories we tell', 'The Mind Lab', 48],
+  ['ap', '123456789', 'The hidden patterns of city life', 'Field Notes', 32],
+  ['yt', 'lmnopqrstuv', 'A brief history of the deep ocean', 'Blue Planet Lab', 57],
+  ['sp', '1RDGllXyZABKL', 'The creative process, from idea to draft', 'Open Studio', 24],
+  ['tw', '2145678901', 'Building a human interface', 'Design Forum', 60],
+  ['x', '1823456789012345678', 'Where does attention go?', 'Common Ground', 19],
+].map(([source_type, source_id, title, creator_name, source_mins], i) => ({
+  id: i + 1,
+  source_type,
+  source_id,
+  title,
+  creator_name,
+  source_mins,
+  lang: 'en',
+  is_public: true,
+  status: 'ready',
+  submitter_id: 'qa-user',
+  thumbnail: '/covers/' + i + '.svg',
+}))
+const summaries = [
+  {
+    lang: 'en',
+    complete: true,
+    key_takeaways: [
+      'Each time we tell a story, we reconstruct parts of the original event.',
+      'A familiar sound can bring back details of a place we thought we had forgotten.',
+    ],
+    key_qa: { 'How do we remember places?': 'We use sensory cues.' },
+    summary: [
+      {
+        at: 0,
+        title: 'The stories we keep',
+        summary:
+          'A childhood kitchen is the starting point for a discussion about how we remember. Details change each time we tell the same story.',
+      },
+      {
+        at: 65,
+        title: 'Sound and recall',
+        summary:
+          'Two people hear a train whistle. Each recalls a different scene. The same sound can lead to very different memories.',
+      },
+    ],
+  },
+]
+const transcript = `1
+00:00:00,000 --> 00:00:12,000
+Think of your first kitchen. What do you see when you close your eyes?
+
+2
+00:01:05,000 --> 00:01:12,000
+A sound can bring a memory back in an instant. Think of the whistle of a train.
+
+3
+00:02:18,000 --> 00:02:35,000
+Our stories change a little each time we share them.`
+const arcs = ['Memory and perception', 'The shape of cities', 'Ocean science'].map((name, i) => ({
+  uid: ['memory', 'cities', 'ocean'][i],
+  name,
+  description: [
+    'How our senses shape the past.',
+    'A closer look at urban design.',
+    'Life below the surface.',
+  ][i],
+  is_public: true,
+  user_id: 'qa-user',
+  thumbnail_url: '/covers/' + (i + 3) + '.svg',
+}))
+const history = [
+  {
+    id: 1,
+    ...sources[0],
+    creator: 'The Mind Lab',
+    created_at: '2026-10-12T09:00:00Z',
+    request: { command: 'blog_post', manner: 'writer' },
+    response: '## Memory and sound\n\nThe whistle of a train brings the past into focus.',
+  },
+]
+
+export function handle(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*')
+  res.setHeader('Access-Control-Allow-Headers', '*')
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,PATCH,OPTIONS')
+  res.setHeader('Content-Type', 'application/json')
+  const send = (value, status = 200) => {
+    res.statusCode = status
+    res.end(JSON.stringify(value))
+  }
+  if (req.method === 'OPTIONS') return send(null, 204)
+  const { pathname: path, searchParams: p } = new URL(req.url, 'http://localhost')
+  const [, category, type, id, action] = path.split('/')
+  const q = (p.get('q') || '').toLowerCase()
+  if (req.method !== 'GET') return send({ detail: 'No test handler for this request' }, 405)
+  if (path === '/stats')
+    return send({ public_total_mins: 12500, public_sources_count: 420, public_arcs_count: 36 })
+  if (path === '/sources/sitemap') return send({ sources, playlists: arcs })
+  if (path === '/sources/search') {
+    const hits = sources
+      .filter((s) => !p.get('source_type') || s.source_type === p.get('source_type'))
+      .slice(0, 3)
+      .map((s, i) => ({
+        ...s,
+        start: 65 + i * 24,
+        end: 78 + i * 24,
+        similarity: 0.9,
+        text: [
+          'A sound can bring a memory back in an instant. Think of the whistle of a train.',
+          'The city holds a collective memory of the people who built it.',
+          'The memory of a coastline is preserved in layers of sediment.',
+        ][i],
+      }))
+      .filter((s) => s.text.toLowerCase().includes(q) && (!p.get('lang') || s.lang === p.get('lang')))
+    return send({ hits, total: hits.length, query: q })
+  }
+  if (path === '/sources/') {
+    const rows =
+      p.get('only_my') === 'uploads' ? [{ ...sources[0], source_type: 'up', is_public: false }] : sources
+    const offset = Number(p.get('offset'))
+    return send(
+      rows
+        .filter((s) => (s.title + ' ' + s.creator_name).toLowerCase().includes(q))
+        .slice(offset, offset + Number(p.get('limit') || 20)),
+    )
+  }
+  if (category === 'sources') {
+    if (action === 'bookmark') return send({ is_bookmark: false })
+    if (action === 'media') {
+      const source = sources.find((s) => s.source_id === id)
+      if (!source) return send({ detail: 'Not found' }, 404)
+      const mediaUrl =
+        type === 'ap' && id === '123456789' ? 'https://cdn.example.com/audio/cities.mp3' : null
+      return send({
+        source_type: type,
+        source_id: id,
+        media_url: mediaUrl,
+        seekable: Boolean(mediaUrl),
+      })
+    }
+    if (id === 'unavailable') return send({ detail: 'Service unavailable' }, 503)
+    const source = sources.find((s) => s.source_id === id)
+    if (source)
+      return send({
+        ...source,
+        source_type: type,
+        is_public: type !== 'up',
+        media_url:
+          type === 'ap' && id === '123456789' ? 'https://cdn.example.com/audio/cities.mp3' : null,
+        summaries,
+        transcript,
+        complete: true,
+      })
+  }
+  if (path === '/playlists/') return send(arcs)
+  if (category === 'playlists')
+    return send({
+      ...(arcs.find((a) => a.uid === type) || arcs[0]),
+      uid: type,
+      tracks: sources.slice(0, 2),
+      questions: ['How does memory work?'],
+    })
+  if (category === 'sandbox') return send(history)
+  if (path === '/payments/status')
+    return send({ current_tier: 'free', customer_id: null, rem_mins_sub_credits: [0, 120] })
+  send({ detail: 'Not found' }, 404)
+}
