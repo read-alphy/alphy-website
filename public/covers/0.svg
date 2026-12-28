@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<rect width="480" height="270" fill="#d0ccf5"/>
+<circle cx="221" cy="125" r="110" fill="#f9edce"/>
+<path id="head" fill="#827cca" d="M65 270l51-37q28-21 5-55C41 35 258-17 265 97l20 41-17 7-3 32q-3 19-45 12l1 81"/>
+<use href="#head" x="58" style="mix-blend-mode:multiply"/><use href="#head" x="116" style="mix-blend-mode:multiply"/>
+<path fill="#ff8251" d="m210 36 4 45 27-29-20 35 44-7-43 15 33 22-39-15 9 39-16-34-20 28 13-36-43 15 38-23-30-17 36 9z"/>
+</svg>
