@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mist"><stop stop-color="#a9a5ef" stop-opacity="0"/><stop offset=".58" stop-color="#a9a5ef" stop-opacity=".55"/><stop offset="1" stop-color="#7773d6" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="ink" x2="0" y2="1"><stop stop-color="#4440a8"/><stop offset="1" stop-color="#8179d7"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fc9263"/><stop offset="1" stop-color="#ffc68d"/></linearGradient>
+    <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse"><path stroke="#fff" stroke-width=".65" d="M0 1h3"/></pattern>
+    <pattern id="ticks" width="5" height="10" patternUnits="userSpaceOnUse"><path stroke="#5144b6" stroke-width="2" d="M1 0v10"/></pattern>
+    <path id="wave" d="M0 302C140 220 240 365 365 280S522 88 650 208 755 330 875 250"/>
+  </defs>
+  <circle cx="584" cy="154" r="88" fill="url(#sun)"/>
+  <circle cx="584" cy="154" r="88" fill="url(#lines)" opacity=".6"/>
+  <path fill="url(#mist)" d="M0 289Q145 205 271 234T483 220Q561 186 610 221C720 303 760 140 860 128V440H0Z"/>
+  <path fill="#aea9ed" d="M0 338C117 310 197 347 360 250S518 166 661 258 806 223 860 180V440H0"/>
+  <path fill="url(#lines)" opacity=".8" d="M0 338C117 310 197 347 360 250S518 166 661 258 806 223 860 180V440H0"/>
+  <path fill="#817cd6" d="M0 384Q263 352 412 246C553 144 591 304 687 230S813 104 860 112V440H0"/>
+  <path fill="url(#ticks)" d="M0 325C130 216 236 345 372 271S522 110 650 217 755 316 875 220V440H0"/>
+  <path fill="url(#ink)" d="M0 387C200 245 303 390 487 277S624 204 727 259 813 284 860 239V440H0"/>
+  <path fill="#36318e" d="M0 424C118 331 260 436 407 343S567 354 716 242Q798 177 860 157V440H0"/>
+  <g fill="none" stroke="#edeafe" opacity=".65" stroke-width=".88">
+    <g id="strand"><use href="#wave"/><use href="#wave" y="5"/><use href="#wave" y="10"/><use href="#wave" y="15"/><use href="#wave" y="20"/></g>
+    <use href="#strand" y="25"/><use href="#strand" y="50"/><use href="#strand" y="75"/><use href="#strand" y="100"/><use href="#strand" y="125"/><use href="#strand" y="150"/><use href="#strand" y="175"/><use href="#strand" y="200"/><use href="#strand" y="225"/>
+  </g>
+  <g fill="none" stroke="#373079" stroke-linecap="round" stroke-width="2">
+    <path id="bird" d="M0 0q9 0 14 6 3-8 13-11" transform="translate(425 124)"/>
+    <use href="#bird" transform="translate(92 -9) scale(.72)"/>
+    <use href="#bird" transform="translate(239 56) scale(.47)"/>
+    <use href="#bird" transform="translate(500 43) scale(.51)"/>
+  </g>
+</svg>
