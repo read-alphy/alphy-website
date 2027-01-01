@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<rect width="480" height="270" fill="#9bddda"/>
+<circle cx="185" cy="104" r="72" fill="#fff3cb"/>
+<path fill="#439fa5" d="M0 75q60-12 150 18t180-8T480 42v228H0"/>
+<path fill="#155d74" d="M0 167Q160 29 265 93T480 88v182H0"/>
+<path fill="#0f354f" d="M0 214C198 198 289 42 480 127v143H0"/>
+<g fill="#92dcd6"><path id="fish" d="M0 0q10-9 27 0-10 9-27 0l-8 6V-6Z"/>
+<use href="#fish" x="300" y="165"/><use href="#fish" x="260" y="146"/><use href="#fish" x="255" y="180"/><use href="#fish" x="229" y="166"/><use href="#fish" x="205" y="191"/><use href="#fish" x="183" y="168"/><use href="#fish" x="162" y="202"/><use href="#fish" x="124" y="190"/><use href="#fish" x="86" y="212"/><use href="#fish" x="143" y="225"/><use href="#fish" x="54" y="226"/></g>
+<path fill="#eb965f" d="m341 131q16-12 38 0-17 13-38 0l-10 8v-16z"/>
+</svg>

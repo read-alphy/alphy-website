@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<rect width="480" height="270" fill="#f9d789"/>
+<circle cx="306" cy="108" r="68" fill="#fcfff0"/>
+<path fill="#86ac8a" d="M0 66q75-10 190 48t290-26v182H0"/>
+<path fill="#38706a" d="M0 180q106-20 214-37t266 54v73H0"/>
+<path fill="#173d42" d="M0 153q110-10 240 43t240 0v74H0"/>
+<path id="tree" fill="#142c38" d="m0 0 21 92H8l22 38H3v30h-6v-30h-27l22-38h-13z" transform="translate(110 40)"/><use href="#tree" transform="translate(-24 73) scale(.7)"/><use href="#tree" transform="translate(90 99) scale(.55)"/>
+</svg>

@@ -47,3 +47,7 @@ GiantCodebase.md
 internaltodo.md
 
 .zed
+
+# Local builds and browser evidence
+/.open-next/
+/qa-output/
